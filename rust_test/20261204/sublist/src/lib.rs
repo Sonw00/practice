@@ -14,11 +14,19 @@ pub fn sublist(first_list: &[i32], second_list: &[i32]) -> Comparison {
       return Comparison::Equal;
     }
   } else if first_list.len() > second_list.len() {
+    if second_list.len() == 0 {
+      return Comparison::Superlist;
+    }
+    
     let is_super = first_list.windows(second_list.len()).any(|window| window == second_list);
     if is_super {
       return Comparison::Superlist;
     }
   } else {
+    if first_list.len() == 0 {
+      return Comparison::Sublist;
+    }
+    
     let is_sub = second_list.windows(first_list.len()).any(|window| window == first_list);
     if is_sub {
       return Comparison::Sublist;
