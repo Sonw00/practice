@@ -1,25 +1,29 @@
 pub fn find(array: &[i32], key: i32) -> Option<usize> {
-  let mut cached_array = array.to_vec();
-  let mut global_searching_index = cached_array.len() / 2;
-
+  if array.is_empty() {
+    return None;
+  }
+  
+  let mut searching_index = array.len() / 2;
+  let mut start_index = 0;
+  let mut end_index = array.len() - 1;
+  
   loop {
-    if cached_array.is_empty() {
-      return None;
-    }
-
-    let middle_index = cached_array.len() / 2;
-    let searching_value = cached_array[middle_index];
+    let searching_value = array[searching_index];
     
     if searching_value == key {
-      return Some(global_searching_index);
+      return Some(searching_index);
+    }
+
+    if start_index == end_index {
+      return None;
     }
     
     if searching_value < key {
-      cached_array = cached_array.split_off(middle_index as usize + 1);
-      global_searching_index += cached_array.len().div_ceil(2) + 1;
+      start_index = searching_index + 1;
+      searching_index = (start_index + end_index) / 2; 
     } else {
-      cached_array.split_off(middle_index as usize);
-      global_searching_index -= cached_array.len() / 2 + 1;
+      end_index = searching_index - 1;
+      searching_index = (start_index + end_index) / 2;
     }
   }
 }
