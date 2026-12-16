@@ -1,29 +1,24 @@
-pub fn find(array: &[i32], key: i32) -> Option<usize> {
+pub fn find(array: &[i32], key: i32) -> Option<usize> {  
   if array.is_empty() {
     return None;
   }
   
-  let mut searching_index = array.len() / 2;
-  let mut start_index = 0;
-  let mut end_index = array.len() - 1;
+  let mut l = 0;
+  let mut r = array.len() - 1;
   
-  loop {
-    let searching_value = array[searching_index];
+  while l <= r {
+    let m = l + (r - l) / 2;
     
-    if searching_value == key {
-      return Some(searching_index);
-    }
-
-    if start_index == end_index {
-      return None;
-    }
-    
-    if searching_value < key {
-      start_index = searching_index + 1;
-      searching_index = (start_index + end_index) / 2; 
+    if array[m] < key {
+      l = m + 1; 
+    } else if array[m] > key {
+      if m == 0 {
+        return None;
+      }
+      r = m - 1;
     } else {
-      end_index = searching_index - 1;
-      searching_index = (start_index + end_index) / 2;
+      return Some(m);
     }
   }
+  return None;
 }
